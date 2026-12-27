@@ -1,13 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kasi Viswanath - Premium Files</title>
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kasi Viswanath</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(135deg,#0f172a,#4f46e5,#9333ea,#ec4899);min-height:100vh;padding:18px}
-.box{max-width:900px;margin:auto}
-.header{color:white;text-align:center;padding:34px 10px 22px}
-.avatar{width:82px;height:82px;margin:auto;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid white;display:flex;align-items:center;justify-content:center;font-size:42px}
-.header h1{margin:12px 
+body{font-family:Arial;margin:0;padding:18px;background:linear-gradient(135deg,#0f172a,#4f46e5,#9333ea,#ec4899);min-height:100vh}
+.box{max-width:900px;margin:auto}.head{color:#fff;text-align:center;padding:25px}
+.card{background:#fff;border-radius:20px;padding:20px;margin:15px 0}
+input{width:100%;padding:12px;margin:6px 0;border:2px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{background:#7c3aed;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:bold;margin:4px}
+.file{background:#f8fafc;border:1px solid #ddd;padding:15px;margin-top:10px;border-radius:14px;word-break:break-all}
+.hide{display:none}.del{background:#dc2626}
+</style></head><body><div class="box">
+<div class="head"><div style="font-size:60px">👑</div><h1>Kasi Viswanath</h1><p>🌍 Andaru Chudochu • 🔒 Owner Matrame Upload</p></div>
+<div class="card"><h3>👑 Owner Login</h3>
+<button id="lb" onclick="document.getElementById('loginBox').classList.toggle('hide')">Login</button>
+<button id="out" class="hide" onclick="logout()">Logout</button>
+<div id="loginBox" class="hide">
+<input id="email" placeholder="Owner email">
+<input id="pass" type="password" placeholder="Owner password">
+<button onclick="login()">🔓 Login Chey</button><p id="ls"></p></div>
+<p id="os">Guest mode</p></div>
+<div id="up" class="card hide"><h3>☁️ Owner Upload</h3>
+<input type="file" id="fi" multiple>
+<button onclick="upload()">⬆️ Upload</button><p id="st"></p></div>
+<div class="card"><h3>🔍 Search</h3>
+<input id="search" placeholder="File name..." oninput="load()">
+<h3>📂 All Files <span id="cnt"></span></h3><div id="list">Loading...</div></div>
+</div><script>
+const sb=supabase.createClient("https://bvwbpcantlhgqmvhpeto.supabase.co","sb_publishable_j-_11SR5YQFt0f9Z3hEnuw_KkAJE1kK");
+let owner=false;
+async function login(){let r=await sb.auth.signInWithPassword({email:email.value,password:pass.value});ls.innerText=r.error?r.error.message:"Login success ✅";check()}
+async function logout(){await sb.auth.signOut();check()}
+async function check(){let u=(await sb.auth.getUser()).data.user;owner=!!u;up.classList.toggle("hide",!owner);out.classList.toggle("hide",!owner);lb.classList.toggle("hide",owner);loginBox.classList.add("hide");os.innerText=owner?"👑 Owner: "+u.email:"Guest mode: download cheyochu";load()}
+async function upload(){for(let f of fi.files){st.innerText="Uploading "+f.name;let r=await sb.storage.from("uploads").upload(Date.now()+"-"+f.name.replaceAll(" ","_"),f);if(r.error){alert(r.error.message);return}}st.innerText="Upload complete ✅";load()}
+async function del(n){if(confirm("Delete cheyala?")){await sb.storage.from("uploads").remove([n]);load()}}
+async function load(){let q=search.value.toLowerCase();let r=await sb.storage.from("uploads").list("",{sortBy:{column:"created_at",order:"desc"}});if(r.error){list.innerHTML=r.error.message;return}let fs=r.data.filter(f=>f.name!=".emptyFolderPlaceholder"&&f.name.toLowerCase().includes(q));cnt.innerText="("+fs.length+")";list.innerHTML=fs.length?"":"Files levu";fs.forEach(f=>{let url=sb.storage.from("uploads").getPublicUrl(f.name).data.publicUrl;list.innerHTML+=`<div class="file"><b>📄 ${f.name}</b><br><br><a href="${url}" target="_blank"><button>👁️ Open</button></a><a href="${url}" download><button>⬇️ Download</button></a><button onclick="navigator.clipboard.writeText('${url}');alert('Copied ✅')">🔗 Copy</button><a href="https://wa.me/?text=${encodeURIComponent(url)}" target="_blank"><button>💬 Share</button></a>${owner?`<button class="del" onclick="del('${f.name}')">🗑️ Delete</button>`:""}</div>`})}
+check();
+</script></body></html>
