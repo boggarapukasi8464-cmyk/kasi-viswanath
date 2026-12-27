@@ -2,110 +2,19 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kasi Viswanath - File Share</title>
+<title>Kasi Viswanath - Premium Files</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(135deg,#4f46e5,#9333ea,#ec4899);min-height:100vh;padding:18px}
-.box{max-width:850px;margin:auto}
-.header{color:white;text-align:center;padding:28px 10px}
-.header h1{margin:0;font-size:38px}
-.header p{opacity:.9}
-.card{background:white;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:18px}
-.upload{border:2px dashed #7c3aed;padding:28px 15px;text-align:center;border-radius:16px;background:#f5f3ff}
-input[type=file]{width:100%;padding:12px;background:white;border-radius:10px}
-button{background:linear-gradient(135deg,#4f46e5,#9333ea);color:white;border:0;padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:bold;margin:4px}
-button:active{transform:scale(.97)}
-#search{width:100%;padding:13px;border:2px solid #e5e7eb;border-radius:12px;font-size:16px}
-.file{background:#f8fafc;border:1px solid #e5e7eb;padding:15px;margin-top:12px;border-radius:14px;word-break:break-all}
-.file b{font-size:16px}
-.icon{font-size:28px}
-a{color:#4f46e5;font-weight:bold;text-decoration:none}
-.small{color:#666;font-size:13px}
-#status{font-weight:bold;color:#4f46e5}
-</style>
-</head>
-<body>
-<div class="box">
-<div class="header">
-<h1>📁 Kasi Viswanath</h1>
-<p>Upload • Share • Download — Andariki Free</p>
-</div>
-
-<div class="card">
-<div class="upload">
-<div style="font-size:45px">☁️</div>
-<h3>File Upload Chey</h3>
-<p class="small">PDF, Photo, Video, Website files anni upload cheyochu</p>
-<input type="file" id="fileInput" multiple><br><br>
-<button onclick="uploadFiles()">⬆️ Upload</button>
-<p id="status"></p>
-</div>
-</div>
-
-<div class="card">
-<h3>🔍 Files Search Chey</h3>
-<input id="search" placeholder="File name type chey..." oninput="loadFiles()">
-<h3>📂 Uploaded Files <span id="count"></span></h3>
-<div id="fileList">Loading...</div>
-</div>
-
-<p style="color:white;text-align:center" class="small">Made by Kasi Viswanath ❤️</p>
-</div>
-
-<script>
-const sb = window.supabase.createClient(
-"https://bvwbpcantlhgqmvhpeto.supabase.co",
-"sb_publishable_j-_11SR5YQFt0f9Z3hEnuw_KkAJE1kK"
-);
-
-function getIcon(name){
-name=name.toLowerCase();
-if(name.endsWith(".pdf")) return "📕";
-if(name.match(/\.(jpg|jpeg|png|gif|webp)$/)) return "🖼️";
-if(name.match(/\.(mp4|mov|webm)$/)) return "🎬";
-if(name.match(/\.(mp3|wav)$/)) return "🎵";
-if(name.endsWith(".html")) return "🌐";
-if(name.match(/\.(zip|rar)$/)) return "🗜️";
-return "📄";
-}
-
-async function uploadFiles(){
-const files=document.getElementById("fileInput").files;
-const status=document.getElementById("status");
-if(files.length==0){alert("First file select chey bro");return;}
-for(let file of files){
-status.innerText="Uploading "+file.name+"...";
-const path=Date.now()+"-"+file.name.replaceAll(" ","_");
-const {error}=await sb.storage.from("uploads").upload(path,file);
-if(error){alert(error.message);status.innerText="Error: "+error.message;return;}
-}
-status.innerText="Upload complete ✅";
-document.getElementById("fileInput").value="";
-loadFiles();
-}
-
-async function loadFiles(){
-const search=document.getElementById("search").value.toLowerCase();
-const {data,error}=await sb.storage.from("uploads").list("",{sortBy:{column:"created_at",order:"desc"}});
-const list=document.getElementById("fileList");
-list.innerHTML="";
-if(error){list.innerHTML="Error: "+error.message;return;}
-let files=data.filter(f=>f.name!=".emptyFolderPlaceholder" && f.name.toLowerCase().includes(search));
-document.getElementById("count").innerText="("+files.length+")";
-if(files.length==0){list.innerHTML="<p class='small'>Files levu bro</p>";return;}
-files.forEach(file=>{
-const {data:urlData}=sb.storage.from("uploads").getPublicUrl(file.name);
-const url=urlData.publicUrl;
-list.innerHTML+=`<div class="file">
-<span class="icon">${getIcon(file.name)}</span> <b>${file.name}</b><br><br>
-<a href="${url}" target="_blank"><button>👁️ Open</button></a>
-<button onclick="navigator.clipboard.writeText('${url}');alert('Link copied ✅')">🔗 Copy Link</button>
-<a href="https://wa.me/?text=${encodeURIComponent(url)}" target="_blank"><button>💬 WhatsApp Share</button></a>
-</div>`;
-});
-}
-loadFiles();
-</script>
-</body>
-</html>
+body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(135deg,#0f172a,#4f46e5,#9333ea,#ec4899);min-height:100vh;padding:18px;color:#111}
+.box{max-width:900px;margin:auto}
+.header{color:white;text-align:center;padding:34px 10px 22px}
+.avatar{width:82px;height:82px;margin:auto;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid white;display:flex;align-items:center;justify-content:center;font-size:42px}
+.header h1{margin:12px 0 5px;font-size:40px}
+.header p{opacity:.92;margin:4px}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:7px 14px;border-radius:30px;font-size:13px;font-weight:bold}
+.card{background:rgba(255,255,255,.96);border-radius:22px;padding:22px;box-shadow:0 15px 40px rgba(0,0,0,.3);margin-bottom:18px}
+.upload{border:2px dashed #7c3aed;padding:26px 15px;text-align:center;border-radius:18px;background:#f5f3ff}
+input{width:100%;padding:13px;border:2px solid #e5e7eb;border-radius:12px;font-size:16px;margin:6px 0;background:white}
+button{background:linear-gradient(135deg,#4f46e5,#9333ea);color:white;border:0;padding:11px 17px;border-radius:11px;cursor:pointer;font-weight:bold;margin:4px}
+button:active{transform
