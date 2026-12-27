@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasi Viswanath</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial;background:#f4f6fb;margin:0;padding:20px}
+.box{max-width:800px;margin:auto;background:white;padding:25px;border-radius:15px}
+.upload{border:2px dashed #4f46e5;padding:30px;text-align:center;border-radius:12px}
+button{background:#4f46e5;color:white;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
+.file{background:#eef2ff;padding:12px;margin-top:10px;border-radius:10px;word-break:break-all}
+a{color:#4f46e5;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>📁 Kasi Viswanath</h2>
+<p>Upload websites, webpages, PDFs and more</p>
+<div class="upload">
+<input type="file" id="fileInput" multiple><br><br>
+<button onclick="uploadFiles()">Upload</button>
+<p id="status"></p>
+</div>
+<h3>Uploaded Files</h3>
+<div id="fileList"></div>
+</div>
+<script>
+const supabase = window.supabase.createClient(
+  "https://bvwbpcantlhgqmvhpeto.supabase.co",
+  "sb_publishable_j-_11SR5YQFt0f9Z3hEnuw_KkAJE1kK"
+);
+async function uploadFiles(){
+  const files = document.getElementById("fileInput").files;
+  const status = document.getElementById("status");
+  for(let file of files){
+    status.innerText = "Uploading " + file.name + "...";
+    const path = Date.now() + "-" + file.name;
+    const {error} = await supabase.storage.from("uploads").upload(path, file);
+    if(error) alert(error.message);
+  }
+  status.innerText = "Upload complete ✅";
+  loadFiles();
+}
+async function loadFiles(){
+  const {data} = await supabase.storage.from("uploads").list("", {sortBy:{column:"created_at",order:"desc"}});
+  const list = document.getElementById("fileList");
+  list.innerHTML = "";
+  if(!data) return;
+  data.forEach(file=>{
+    const {data:urlData} = supabase.storage.from("uploads").getPublicUrl(file.name);
+    list.innerHTML += `<div class="file"><b>${file.name}</b><br><a href="${urlData.publicUrl}" target="_blank">Open / Download</a> <button onclick="navigator.clipboard.writeText('${urlData.publicUrl}');alert('Link copied ✅')">Copy Link</button></div>`;
+  });
+}
+loadFiles();
+</script>
+</body>
+</html>
