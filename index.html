@@ -26,29 +26,32 @@ a{color:#4f46e5;font-weight:bold}
 <div id="fileList"></div>
 </div>
 <script>
-const supabase = window.supabase.createClient(
+const sb = window.supabase.createClient(
   "https://bvwbpcantlhgqmvhpeto.supabase.co",
   "sb_publishable_j-_11SR5YQFt0f9Z3hEnuw_KkAJE1kK"
 );
 async function uploadFiles(){
   const files = document.getElementById("fileInput").files;
   const status = document.getElementById("status");
+  if(files.length==0){ alert("First file select chey bro"); return; }
   for(let file of files){
     status.innerText = "Uploading " + file.name + "...";
-    const path = Date.now() + "-" + file.name;
-    const {error} = await supabase.storage.from("uploads").upload(path, file);
-    if(error) alert(error.message);
+    const path = Date.now() + "-" + file.name.replaceAll(" ","_");
+    const {error} = await sb.storage.from("uploads").upload(path, file);
+    if(error){ alert(error.message); status.innerText="Error: "+error.message; return; }
   }
   status.innerText = "Upload complete ✅";
   loadFiles();
 }
 async function loadFiles(){
-  const {data} = await supabase.storage.from("uploads").list("", {sortBy:{column:"created_at",order:"desc"}});
+  const {data,error} = await sb.storage.from("uploads").list("", {sortBy:{column:"created_at",order:"desc"}});
   const list = document.getElementById("fileList");
   list.innerHTML = "";
+  if(error){ list.innerHTML = "Error: " + error.message; return; }
   if(!data) return;
   data.forEach(file=>{
-    const {data:urlData} = supabase.storage.from("uploads").getPublicUrl(file.name);
+    if(file.name==".emptyFolderPlaceholder") return;
+    const {data:urlData} = sb.storage.from("uploads").getPublicUrl(file.name);
     list.innerHTML += `<div class="file"><b>${file.name}</b><br><a href="${urlData.publicUrl}" target="_blank">Open / Download</a> <button onclick="navigator.clipboard.writeText('${urlData.publicUrl}');alert('Link copied ✅')">Copy Link</button></div>`;
   });
 }
