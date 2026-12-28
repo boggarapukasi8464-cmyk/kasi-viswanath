@@ -4,29 +4,31 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{font-family:Arial;margin:0;background:#eef4ff;color:#071633}
-.nav{background:#02142f;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-.logo{font-size:28px;font-weight:bold}.logo span{color:#38bdf8}
-.hero{background:radial-gradient(circle at 85% 40%,#0ea5e9,#02142f 55%);color:#fff;padding:45px 22px}
-.hero h1{font-size:42px;margin:5px 0}.hero h1 span{color:#7dd3fc}
-.btn{background:#0066ff;color:#fff;border:0;padding:12px 20px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
-.wrap{max-width:1000px;margin:auto;padding:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.stat{color:#fff;padding:20px;border-radius:16px;font-weight:bold}.stat b{font-size:32px;display:block}
-.card{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 25px #0001}
+.nav{background:#020d24;color:#fff;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:9}
+.logo{font-size:27px;font-weight:bold}.logo span{color:#38bdf8}
+.menu{font-size:14px;display:flex;gap:16px}.btn{background:#008cff;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}
+.hero{background:radial-gradient(circle at 82% 45%,#075985,#020d24 58%);color:#fff;padding:42px 22px;overflow:hidden}
+.heroGrid{max-width:1050px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;align-items:center}
+.hero h1{font-size:46px;line-height:1.05;margin:8px 0}.hero h1 span{color:#bae6fd}
+.globe{font-size:190px;text-align:center;filter:drop-shadow(0 0 35px #0ea5e9)}
+.cards{max-width:1050px;margin:-8px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.scard{background:#0a1f45;color:#fff;text-align:center;padding:22px 10px;border-radius:16px;font-weight:bold}.scard div{font-size:36px;color:#38bdf8}
+.wrap{max-width:1000px;margin:auto;padding:18px}.card{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 25px #0001}
 input{width:100%;padding:13px;margin:7px 0;border:2px solid #dbeafe;border-radius:10px}
 .file{background:#f8fbff;border:1px solid #dbeafe;padding:16px;margin-top:12px;border-radius:14px;word-break:break-all}
-.hide{display:none}.del{background:#dc2626}
+.hide{display:none}.del{background:#dc2626}.outline{background:transparent;border:2px solid #fff}
+@media(max-width:650px){.menu{display:none}.heroGrid{grid-template-columns:1fr}.globe{font-size:150px}.hero h1{font-size:38px}}
 </style></head><body>
-<div class="nav"><div class="logo">KV <span>Portal</span></div><button class="btn" id="lb" onclick="loginBox.classList.toggle('hide')">Login →</button><button class="btn hide" id="out" onclick="logout()">Logout</button></div>
-<div class="hero"><p>👑 KASI VISWANATH</p><h1>Next-Gen<br><span>File Solutions</span></h1><p>Upload, Store, Access and Share your files securely.</p><button class="btn" onclick="document.getElementById('files').scrollIntoView()">Explore Files →</button></div>
-<div class="wrap">
-<div class="grid">
-<div class="stat" style="background:#2563eb">📁 My Files<b id="cnt">0</b></div>
-<div class="stat" style="background:#16a34a">☁️ Cloud Storage<b>Live</b></div>
-<div class="stat" style="background:#7c3aed">🔒 Owner Access<b>Secure</b></div>
-<div class="stat" style="background:#f59e0b">🌍 Public View<b>Open</b></div>
+<div class="nav"><div class="logo">KV <span>Portal</span></div><div class="menu"><span>Products⌄</span><span>Services⌄</span><span>Industries⌄</span><span>Insights⌄</span><span>Careers⌄</span><span>🔍</span></div><button class="btn" id="lb" onclick="loginBox.classList.toggle('hide');window.scrollTo(0,700)">Login →</button><button class="btn hide" id="out" onclick="logout()">Logout</button></div>
+<div class="hero"><div class="heroGrid"><div><p>👑 KASI VISWANATH</p><h1>Next-Gen<br><span>Software Solutions</span></h1><p>Innovating for a smarter, more connected tomorrow.</p><button class="btn" onclick="files.scrollIntoView()">Explore Solutions →</button><button class="btn outline" onclick="loginBox.classList.remove('hide');window.scrollTo(0,700)">Contact Us</button></div><div class="globe">🌐</div></div></div>
+<div class="cards">
+<div class="scard"><div>☁️</div>Cloud<br>Solutions</div>
+<div class="scard"><div>🧠</div>AI &<br>Analytics</div>
+<div class="scard"><div>🤝</div>Business<br>Consulting</div>
+<div class="scard"><div>💻</div>Digital<br>Transformation</div>
 </div>
-<div class="card"><h2>Welcome Back!</h2><p id="os">Guest mode: files chudochu, download cheyochu</p>
+<div class="wrap">
+<div class="card"><h2>Welcome Back!</h2><p id="os">Guest mode: files chudochu, download cheyochu</p><p>📁 Total Files: <b id="cnt">0</b></p>
 <div id="loginBox" class="hide"><input id="email" placeholder="✉️ Email Address"><input id="pass" type="password" placeholder="🔒 Password"><button class="btn" style="width:100%" onclick="login()">Sign In →</button><p id="ls"></p></div></div>
 <div id="up" class="card hide"><h2>☁️ Cloud Upload</h2><input type="file" id="fi" multiple><button class="btn" onclick="upload()">⬆️ Upload Files</button><p id="st"></p></div>
 <div class="card" id="files"><h2>Our Powerful Solutions</h2><input id="search" placeholder="🔍 Search anything..." oninput="load()"><div id="list">Loading...</div></div>
